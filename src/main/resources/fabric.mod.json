@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "axiom-patch-plus-plus",
+	"version": "${version}",
+	"name": "Axiom Patch++",
+	"description": "Fixes an oversight/bug in axiom, that being that it violates minecraft's EULA",
+	"authors": [
+		"E4e4a2",
+		"A small haemonculus that almost looks like Moulberry"
+	],
+	"contact": {
+		"sources": "TODO"
+	},
+
+	"license": "All-Rights-Reserved",
+	"icon": "assets/axiom-patch-plus-plus/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"me.e4a2.axiompatchplusplus.AxiomPatchPlusPlus"
+		],
+		"modmenu": [
+			"me.e4a2.axiompatchplusplus.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"axiom": "*",
+		"fabricloader": "*",
+		"minecraft": "*",
+		"java": "*",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"cloth-config": "*"
+	}
+}
