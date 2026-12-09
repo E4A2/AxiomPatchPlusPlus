@@ -13,6 +13,8 @@ there are two Authorization classes, the one at
 that is a decoy
 and the one at
 ``com.moulberry.axiοm.utils.Authorization``
+
+
 that is real, what is the difference?
 well the first one is in the main Axiom jar and has the "axiom" package with an "o"
 the other is in the axiomclientapi-unobf.jar that's inside the main one and has the package "axiοm" with an "ο" that's a lowercase omicron, the 15th letter of the Greek alphabet
