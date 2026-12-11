@@ -20,13 +20,21 @@ public class AuthPatch {
     }
 
     public static CompletableFuture<Authorization.Meta> getMeta() {
-        Config config = AutoConfig.getConfigHolder(Config.class).get();
-        String modDisabledMessage = config.modDisabledMessage;
-        if (modDisabledMessage.equalsIgnoreCase("none"))
-            modDisabledMessage = null;
+        String modDisabledMessage = null;
+        List<String> msg = new java.util.ArrayList<>(List.of("Axiom Patch++ disables the Auto Updater", "as this can be used to disable your client remotely","to show what this looks like"));
+        if (FabricLoader.getInstance().isModLoaded("cloth-config") || Runtime.version().feature() == 25) {
+            Config config = AutoConfig.getConfigHolder(Config.class).get();
+            modDisabledMessage = config.modDisabledMessage;
+            if (modDisabledMessage.equalsIgnoreCase("none"))
+                modDisabledMessage = null;
+            msg.add("change \"modDisabledMessage\" in the config");
+        }
+        else
+            msg.addAll(List.of("install cloth config","on Minecraft versions that use Java25 (26.1 and up)","that's not required"));
+
+
         return CompletableFuture.completedFuture(
-                new Authorization.Meta("80+^w^+08",
-                        List.of("Axiom Patch++ disables the Auto Updater","as this can be used to disable your client remotely","to show what this looks like","change \"modDisabledMessage\" in the config"), modDisabledMessage, false));
+                new Authorization.Meta("80+^w^+08",msg, modDisabledMessage, false));
     }
 
     public static CompletableFuture<Authorization.ServerAuthorization> checkServer(String s, String h, UUID u) {

@@ -26,7 +26,9 @@ public class AxiomPatchPlusPlus implements ModInitializer {
 	}
 	@Override
 	public void onInitialize() {
-		makeConfig();
+		if (FabricLoader.getInstance().isModLoaded("cloth-config") || Runtime.version().feature() == 25) {
+			makeConfig();
+		}
 		Instrumentation inst = ByteBuddyAgent.install();
 		new AgentBuilder.Default()
 				.disableClassFormatChanges()
