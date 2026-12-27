@@ -22,7 +22,11 @@ public class AxiomPatchPlusPlus implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     private void makeConfig(){
-		AutoConfig.register(Config.class, JanksonConfigSerializer::new);
+		try {
+			AutoConfig.register(Config.class, JanksonConfigSerializer::new);
+        }catch (Exception ignore){
+
+		}
 	}
 	@Override
 	public void onInitialize() {
